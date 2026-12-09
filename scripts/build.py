@@ -100,12 +100,24 @@ def header():
     return svg(W, 204, "".join(b), "Uzair Khalid. Lead iOS developer at TripShepherd.")
 
 
-def button(label, primary=False):
-    w, h = round(mono_w(label, 14) + 48), 40
-    fill, stroke, ink = (ACC, ACC, ON_ACC) if primary else (BG, LINE, TEXT)
-    body = (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="8" fill="{fill}" stroke="{stroke}"/>'
-            + t(w / 2, 25, label, 14, ink, weight=600, anchor="middle"))
-    return svg(w, h, body, label, frame=False)
+ICONS = {
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-3.4 4.5-3.4 4.5 0v3.5"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
+}
+
+
+def link_tile(icon, label, detail):
+    w, h = 272, 68
+    body = (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
+            f'<rect x="14" y="14" width="40" height="40" rx="9" fill="{TILE}" stroke="{LINE}"/>'
+            f'<g transform="translate(22 22)" fill="none" stroke="{ACC}" stroke-width="1.7" '
+            f'stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>'
+            + t(68, 31, label, 15, TEXT, SANS, 700)
+            + t(68, 49, detail, 10.5, MUTED)
+            + f'<path d="M{w - 28} 30l9-9m-6.5 0h6.5v6.5" fill="none" stroke="{DIM}" stroke-width="1.6" '
+              f'stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(w, h, body, f"{label}: {detail}", frame=False)
 
 
 def stats(total, months, days, today):
@@ -256,8 +268,9 @@ def main():
     files = {"header": header(), "stats": stats(cal["totalContributions"], months, days, today),
              "heatmap": heatmap(weeks), "monthly": monthly(months, today),
              "terminal": terminal(), "now": now(),
-             "btn-portfolio": button("Portfolio", True), "btn-linkedin": button("LinkedIn"),
-             "btn-email": button("Email")}
+             "link-portfolio": link_tile("globe", "Portfolio", "uzairkhalid-crypto.github.io"),
+             "link-linkedin": link_tile("linkedin", "LinkedIn", "in/uzair-khalid"),
+             "link-email": link_tile("mail", "Email", "uzairkhalid802@gmail.com")}
     for name, body in files.items():
         (OUT / f"{name}.svg").write_text(body, encoding="utf-8")
     print(f"wrote {len(files)} cards to {OUT}")
