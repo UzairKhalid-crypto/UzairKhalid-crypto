@@ -370,15 +370,20 @@ def main():
              "link-email": link_tile("mail", "Email", "uzairkhalid802@gmail.com")}
     for proj in PROJECTS:
         files["project-" + proj[0].lower().strip("-")] = project_tile(*proj)
-    for name, body in files.items():
-        (OUT / f"{name}.svg").write_text(body, encoding="utf-8")
-    # Stamp each image link in the README with a hash of its content, so browsers
-    # and GitHub's image cache fetch the new drawing as soon as it changes.
+    # Each card is saved under a name that contains a hash of its content
+    # (header.1a2b3c4d.svg). A changed card gets a new URL, so neither browsers
+    # nor GitHub's image CDN can keep showing the previous drawing.
     readme = OUT.parent / "README.md"
     text = readme.read_text(encoding="utf-8")
+    for old in OUT.glob("*.svg"):
+        old.unlink()
     for name, body in files.items():
         stamp = hashlib.sha1(body.encode()).hexdigest()[:8]
-        text = re.sub(rf'assets/{re.escape(name)}\.svg(\?v=\w+)?"', f'assets/{name}.svg?v={stamp}"', text)
+        (OUT / f"{name}.{stamp}.svg").write_text(body, encoding="utf-8")
+        text, n = re.subn(rf'assets/{re.escape(name)}(\.\w{{8}})?\.svg(\?v=\w+)?"',
+                          f'assets/{name}.{stamp}.svg"', text)
+        if n != 1:
+            raise SystemExit(f"README.md should reference {name}.svg exactly once, found {n}")
     readme.write_text(text, encoding="utf-8")
     print(f"wrote {len(files)} cards to {OUT}")
 
