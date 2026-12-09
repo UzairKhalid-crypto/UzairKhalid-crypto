@@ -4,9 +4,11 @@
 Usage: python3 scripts/build.py        (needs the `gh` CLI, logged in)
 """
 import base64
+import hashlib
 import datetime as dt
 import json
 import pathlib
+import re
 import subprocess
 import urllib.request
 from xml.sax.saxutils import escape as esc
@@ -368,6 +370,14 @@ def main():
         files["project-" + proj[0].lower().strip("-")] = project_tile(*proj)
     for name, body in files.items():
         (OUT / f"{name}.svg").write_text(body, encoding="utf-8")
+    # Stamp each image link in the README with a hash of its content, so browsers
+    # and GitHub's image cache fetch the new drawing as soon as it changes.
+    readme = OUT.parent / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    for name, body in files.items():
+        stamp = hashlib.sha1(body.encode()).hexdigest()[:8]
+        text = re.sub(rf'assets/{re.escape(name)}\.svg(\?v=\w+)?"', f'assets/{name}.svg?v={stamp}"', text)
+    readme.write_text(text, encoding="utf-8")
     print(f"wrote {len(files)} cards to {OUT}")
 
 
