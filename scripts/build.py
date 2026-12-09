@@ -78,26 +78,24 @@ def avatar():
 def header():
     photo = avatar()
     if photo:
-        face = (f'<clipPath id="face"><circle cx="82" cy="100" r="46"/></clipPath>'
-                f'<image href="{photo}" x="36" y="54" width="92" height="92" clip-path="url(#face)" '
+        face = (f'<clipPath id="face"><circle cx="84" cy="88" r="44"/></clipPath>'
+                f'<image href="{photo}" x="40" y="44" width="88" height="88" clip-path="url(#face)" '
                 f'preserveAspectRatio="xMidYMid slice"/>')
     else:
-        face = (f'<circle cx="82" cy="100" r="46" fill="{TILE}"/>'
-                + t(82, 112, "UK", 32, TEXT, SANS, 800, "middle"))
+        face = (f'<circle cx="84" cy="88" r="44" fill="{TILE}"/>'
+                + t(84, 99, "UK", 30, TEXT, SANS, 800, "middle"))
     b = [face,
-         f'<circle cx="82" cy="100" r="49.5" fill="none" stroke="{ACC}" stroke-width="2"/>',
-         t(160, 64, "LEAD iOS DEVELOPER  ·  TRIPSHEPHERD", 11, ACC, weight=700,
-           extra='letter-spacing="1.2" xml:space="preserve"'),
-         t(159, 106, "Uzair Khalid", 38, TEXT, SANS, 800, extra='letter-spacing="-0.5"'),
-         t(160, 134, "6+ years shipping iOS apps, plus the cross-platform apps and backend around them.",
-           15, MUTED, SANS)]
-    x = 160
-    for tag in ["Swift", "SwiftUI", "Kotlin Multiplatform", "React Native", "Node.js", "Islamabad, Pakistan"]:
-        w = mono_w(tag, 11) + 24
-        b.append(f'<rect x="{x}" y="150" width="{w:.0f}" height="24" rx="6" fill="{TILE}" stroke="{LINE}"/>')
-        b.append(t(x + w / 2, 166, tag, 11, MUTED, anchor="middle"))
-        x += w + 8
-    return svg(W, 204, "".join(b), "Uzair Khalid. Lead iOS developer at TripShepherd.")
+         f'<circle cx="84" cy="88" r="44.5" fill="none" stroke="#34343c"/>',
+         t(159, 72, "Uzair Khalid", 34, TEXT, SANS, 800, extra='letter-spacing="-0.5"'),
+         f'<text x="160" y="99" font-family="{SANS}" font-size="15" fill="{MUTED}">'
+         f'<tspan fill="{TEXT}" font-weight="600">Lead iOS Developer</tspan> at '
+         f'<tspan fill="{ACC}" font-weight="600">TripShepherd</tspan></text>',
+         t(160, 124, "6+ years shipping iOS apps, plus the cross-platform apps and backend around them.",
+           14, MUTED, SANS),
+         f'<rect x="160" y="138" width="{W - 192}" height="1" fill="{LINE}"/>',
+         t(160, 160, "Swift  /  SwiftUI  /  Kotlin Multiplatform  /  React Native  /  Node.js", 11.5, DIM,
+           extra='xml:space="preserve"')]
+    return svg(W, 184, "".join(b), "Uzair Khalid. Lead iOS Developer at TripShepherd.")
 
 
 ICONS = {
@@ -108,14 +106,13 @@ ICONS = {
 
 
 def link_tile(icon, label, detail):
-    w, h = 272, 68
-    body = (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
-            f'<rect x="14" y="14" width="40" height="40" rx="9" fill="{TILE}" stroke="{LINE}"/>'
-            f'<g transform="translate(22 22)" fill="none" stroke="{ACC}" stroke-width="1.7" '
+    w, h = 272, 60
+    body = (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{LINE}"/>'
+            f'<g transform="translate(18 18)" fill="none" stroke="{MUTED}" stroke-width="1.6" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>'
-            + t(68, 31, label, 15, TEXT, SANS, 700)
-            + t(68, 49, detail, 10.5, MUTED)
-            + f'<path d="M{w - 28} 30l9-9m-6.5 0h6.5v6.5" fill="none" stroke="{DIM}" stroke-width="1.6" '
+            + t(56, 26, label, 14, TEXT, SANS, 600)
+            + t(56, 43, detail, 10.5, DIM)
+            + f'<path d="M{w - 28} 34l8-8m-6 0h6v6" fill="none" stroke="{DIM}" stroke-width="1.5" '
               f'stroke-linecap="round" stroke-linejoin="round"/>')
     return svg(w, h, body, f"{label}: {detail}", frame=False)
 
@@ -136,7 +133,46 @@ def stats(total, months, days, today):
         b.append(t(x + 16, 108, num, 38, ink, SANS, 800))
         b.append(t(x + 16, 132, l1, 11, sub))
         b.append(t(x + 16, 148, l2, 11, sub))
-    return svg(W, 196, "".join(b), f"{fmt(total)} contributions in the last year")
+    run = best = current = 0
+    for d, c in days:
+        run = run + 1 if c else 0
+        best = max(best, run)
+    for d, c in reversed(days[:-1] if not days[-1][1] else days):
+        if not c:
+            break
+        current += 1
+    active = sum(1 for _, c in days if c)
+    row = [(f"{active}", "active days", "in the last year"),
+           (f"{best}", "days in a row,", "my longest streak"),
+           (f"{current}", "days in a row", "right now")]
+    for i, (num, l1, l2) in enumerate(row):
+        x = 32 + i * 263
+        b.append(f'<rect x="{x}" y="180" width="250" height="72" rx="10" fill="{TILE}" stroke="{LINE}"/>')
+        b.append(t(x + 16, 226, num, 30, TEXT, SANS, 800))
+        b.append(t(x + 104, 212, l1, 11, MUTED))
+        b.append(t(x + 104, 228, l2, 11, MUTED))
+    return svg(W, 280, "".join(b), f"{fmt(total)} contributions in the last year, "
+               f"{active} active days, longest streak {best} days")
+
+
+def weekdays(days):
+    names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    sums = [0] * 7
+    for d, c in days:
+        sums[d.weekday()] += c
+    peak = max(range(7), key=sums.__getitem__)
+    b = [f'<text x="32" y="46" font-family="{SANS}" font-size="20" font-weight="800" fill="{TEXT}">'
+         f'Busiest on <tspan fill="{ACC}">{names[peak]}s</tspan></text>',
+         t(W - 32, 44, "contributions by weekday, last year", 11, DIM, anchor="end")]
+    base, top_h, slot, mx = 196, 104, (W - 64) / 7, max(sums) or 1
+    b.append(f'<rect x="32" y="{base}" width="{W - 64}" height="1" fill="{LINE}"/>')
+    for i, v in enumerate(sums):
+        cx, h = 32 + slot * (i + 0.5), max(2, round(top_h * v / mx))
+        b.append(f'<rect x="{cx - 38:.1f}" y="{base - h}" width="76" height="{h}" rx="4" '
+                 f'fill="{ACC if i == peak else "#2c2c33"}"/>')
+        b.append(t(cx, base - h - 7, fmt(v), 10, ACC if i == peak else TEXT, weight=700, anchor="middle"))
+        b.append(t(cx, base + 20, names[i][:3], 10, DIM, anchor="middle"))
+    return svg(W, 232, "".join(b), f"Contributions by weekday, busiest on {names[peak]}s")
 
 
 def heatmap(weeks):
@@ -323,6 +359,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     files = {"header": header(), "stats": stats(cal["totalContributions"], months, days, today),
              "heatmap": heatmap(weeks), "monthly": monthly(months, today),
+             "weekdays": weekdays(days),
              "skills": skills(), "work": work(), "now": now(),
              "link-portfolio": link_tile("globe", "Portfolio", "uzairkhalid-crypto.github.io"),
              "link-linkedin": link_tile("linkedin", "LinkedIn", "in/uzair-khalid"),

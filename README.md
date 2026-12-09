@@ -12,6 +12,8 @@
 
 <img src="assets/monthly.svg" width="100%" alt="Bar chart of my contributions per month this year.">
 
+<img src="assets/weekdays.svg" width="100%" alt="My contributions by day of the week over the last year.">
+
 <img src="assets/skills.svg" width="100%" alt="My skills across iOS, architecture, SDKs, Kotlin Multiplatform, React Native, web, backend, testing and shipping.">
 
 <img src="assets/work.svg" width="100%" alt="My commits in private repositories by area: iOS, backend, React Native, web and Kotlin Multiplatform.">
