@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Uzair Khalid. Lead iOS developer at TripShepherd with 6+ years of shipping iOS apps in Swift and SwiftUI.">
+<img src="assets/header.svg" width="100%" alt="Uzair Khalid. Lead iOS developer at TripShepherd with 6+ years of shipping iOS apps, plus the cross-platform apps and backend around them.">
 
 <a href="https://uzairkhalid-crypto.github.io/Portfolio/"><img src="assets/link-portfolio.svg" width="32.3%" alt="Portfolio"></a>
 <a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/link-linkedin.svg" width="32.3%" alt="LinkedIn"></a>
@@ -12,7 +12,9 @@
 
 <img src="assets/monthly.svg" width="100%" alt="Bar chart of my contributions per month this year.">
 
-<img src="assets/skills.svg" width="100%" alt="My skills across iOS, architecture, libraries, cross-platform, web and shipping.">
+<img src="assets/skills.svg" width="100%" alt="My skills across iOS, architecture, SDKs, Kotlin Multiplatform, React Native, web, backend, testing and shipping.">
+
+<img src="assets/work.svg" width="100%" alt="My commits in private repositories by area: iOS, backend, React Native, web and Kotlin Multiplatform.">
 
 <a href="https://github.com/UzairKhalid-crypto/PhotoPickerSwiftUI"><img src="assets/project-photopickerswiftui.svg" width="49.3%" alt="PhotoPickerSwiftUI"></a>
 <a href="https://github.com/UzairKhalid-crypto/ToDo-List-App"><img src="assets/project-todo-list-app.svg" width="49.3%" alt="ToDo-List-App"></a>

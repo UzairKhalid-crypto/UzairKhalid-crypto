@@ -89,10 +89,10 @@ def header():
          t(160, 64, "LEAD iOS DEVELOPER  ·  TRIPSHEPHERD", 11, ACC, weight=700,
            extra='letter-spacing="1.2" xml:space="preserve"'),
          t(159, 106, "Uzair Khalid", 38, TEXT, SANS, 800, extra='letter-spacing="-0.5"'),
-         t(160, 134, "6+ years shipping iOS apps in Swift and SwiftUI. React Native and Next.js on the side.",
+         t(160, 134, "6+ years shipping iOS apps, plus the cross-platform apps and backend around them.",
            15, MUTED, SANS)]
     x = 160
-    for tag in ["Swift", "SwiftUI", "UIKit", "React Native", "TypeScript", "Islamabad, Pakistan"]:
+    for tag in ["Swift", "SwiftUI", "Kotlin Multiplatform", "React Native", "Node.js", "Islamabad, Pakistan"]:
         w = mono_w(tag, 11) + 24
         b.append(f'<rect x="{x}" y="150" width="{w:.0f}" height="24" rx="6" fill="{TILE}" stroke="{LINE}"/>')
         b.append(t(x + w / 2, 166, tag, 11, MUTED, anchor="middle"))
@@ -201,22 +201,52 @@ def monthly(months, today):
 
 
 SKILLS = [
-    ("iOS", ["Swift", "SwiftUI", "UIKit", "Combine", "SwiftData", "MapKit", "CoreLocation",
-             "AVFoundation", "PhotosUI", "WebKit", "UserNotifications"]),
-    ("Architecture", ["MVVM", "Swift Package Manager", "URLSession + Codable", "REST APIs",
-                      "UIKit interop", "XCTest"]),
-    ("Libraries", ["Firebase", "Kingfisher", "Lottie", "Google Mobile Ads", "Mantis", "CocoaPods"]),
-    ("Cross-platform", ["React Native", "Expo", "TypeScript", "Zustand", "TanStack Query", "SQLite",
-                        "Reanimated", "on-device LLMs"]),
-    ("Web", ["Next.js", "React", "Tailwind CSS", "MDX", "Jest"]),
-    ("Shipping", ["Fastlane", "Bitrise", "TestFlight", "Git"]),
+    ("iOS", ["Swift", "SwiftUI", "UIKit", "Combine", "Swift Concurrency", "SwiftData", "MapKit",
+             "CoreLocation", "AVFoundation", "AVKit", "PhotosUI", "WebKit", "CallKit", "Keychain",
+             "UserNotifications"]),
+    ("Architecture", ["MVVM", "Modular Swift packages", "URLSession + Codable", "REST APIs",
+                      "WebSockets", "Deep links", "XCTest"]),
+    ("iOS SDKs", ["Firebase", "Stripe", "Sign in with Apple", "Google Sign-In", "Facebook SDK",
+                  "AWS S3", "Google Maps", "Adjust", "Kingfisher", "Lottie", "Google Mobile Ads"]),
+    ("Kotlin Multiplatform", ["Kotlin", "Compose Multiplatform", "Ktor", "Koin", "SQLDelight",
+                              "Coroutines", "Media3", "CameraX", "Twilio Voice"]),
+    ("React Native", ["React Native", "Expo", "Expo Router", "TypeScript", "Zustand", "TanStack Query",
+                      "React Hook Form", "Zod", "Reanimated", "SQLite", "On-device LLMs"]),
+    ("Web", ["Next.js", "React", "Tailwind CSS", "Mapbox", "Recharts", "Socket.IO", "Stripe Connect",
+             "Clerk", "Drizzle"]),
+    ("Backend", ["Node.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "BullMQ", "AWS S3 + SES",
+                 "Twilio", "LLM APIs", "OpenTelemetry", "Docker"]),
+    ("Testing + shipping", ["Jest", "Vitest", "Playwright", "GitHub Actions", "Fastlane", "Bitrise",
+                            "TestFlight", "Sentry"]),
 ]
+
+
+# Commits in the private repositories I work in, grouped by area (counted 9 Dec 2026).
+WORK = [("iOS", 1385), ("Backend", 414), ("React Native", 228), ("Web", 139), ("Kotlin Multiplatform", 82)]
+
+
+def work():
+    total = sum(n for _, n in WORK)
+    b = [f'<text x="32" y="46" font-family="{SANS}" font-size="20" font-weight="800" fill="{TEXT}">'
+         f'<tspan fill="{ACC}">{fmt(total)}</tspan> commits of private work</text>',
+         t(W - 32, 44, "by area · Dec 2026", 11, DIM, anchor="end")]
+    x0, span, y = 206, W - 32 - 206 - 56, 72
+    top = max(n for _, n in WORK)
+    for i, (area, n) in enumerate(WORK):
+        w = max(4, span * n / top)
+        b.append(t(32, y + 15, area, 12, TEXT))
+        b.append(f'<rect x="{x0}" y="{y}" width="{span}" height="22" rx="5" fill="{TILE}"/>')
+        b.append(f'<rect x="{x0}" y="{y}" width="{w:.0f}" height="22" rx="5" fill="{ACC if i == 0 else "#3a3a42"}"/>')
+        b.append(t(W - 32, y + 15, fmt(n), 12, ACC if i == 0 else TEXT, weight=700, anchor="end"))
+        y += 34
+    return svg(W, y + 14, "".join(b),
+               f"{fmt(total)} commits of private work: " + ", ".join(f"{a} {fmt(n)}" for a, n in WORK))
 
 
 def skills():
     b = [t(32, 46, "Skills", 20, TEXT, SANS, 800),
          t(W - 32, 44, "what I build with", 11, DIM, anchor="end")]
-    x0, y, right = 168, 70, W - 32
+    x0, y, right = 206, 70, W - 32
     for group, items in SKILLS:
         b.append(t(32, y + 17, group.upper(), 10.5, ACC, weight=700, extra='letter-spacing="1"'))
         x = x0
@@ -293,7 +323,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     files = {"header": header(), "stats": stats(cal["totalContributions"], months, days, today),
              "heatmap": heatmap(weeks), "monthly": monthly(months, today),
-             "skills": skills(), "now": now(),
+             "skills": skills(), "work": work(), "now": now(),
              "link-portfolio": link_tile("globe", "Portfolio", "uzairkhalid-crypto.github.io"),
              "link-linkedin": link_tile("linkedin", "LinkedIn", "in/uzair-khalid"),
              "link-email": link_tile("mail", "Email", "uzairkhalid802@gmail.com")}
