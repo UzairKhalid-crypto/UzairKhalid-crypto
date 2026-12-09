@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Draws the SVG cards used by README.md from live GitHub contribution data.
+
+Usage: python3 scripts/build.py        (needs the `gh` CLI, logged in)
+"""
+import datetime as dt
+import json
+import pathlib
+import subprocess
+from xml.sax.saxutils import escape as esc
+
+LOGIN = "UzairKhalid-crypto"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
+
+W = 840
+BG, TILE, LINE = "#0c0c0e", "#141417", "#26262b"
+TEXT, MUTED, DIM = "#f4f4f5", "#a1a1aa", "#63636b"
+ACC, ON_ACC = "#ff6b2c", "#140a04"
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+QUERY = """query($login:String!){user(login:$login){
+  contributionsCollection{contributionCalendar{totalContributions
+    weeks{contributionDays{date contributionCount}}}}}}"""
+
+
+def fetch():
+    out = subprocess.run(
+        ["gh", "api", "graphql", "-f", "query=" + QUERY, "-f", "login=" + LOGIN],
+        check=True, capture_output=True, text=True).stdout
+    return json.loads(out)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+
+
+def svg(w, h, body, label, frame=True):
+    bg = ""
+    if frame:
+        bg = (f'<defs><pattern id="d" width="14" height="14" patternUnits="userSpaceOnUse">'
+              f'<circle cx="1" cy="1" r=".7" fill="#1d1d21"/></pattern></defs>'
+              f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="14" fill="{BG}" stroke="{LINE}"/>'
+              f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="url(#d)"/>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+            f'viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">'
+            f'<title>{esc(label)}</title>{bg}{body}</svg>\n')
+
+
+def t(x, y, s, size=13, fill=TEXT, font=MONO, weight=400, anchor="start", extra=""):
+    return (f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{weight}" '
+            f'fill="{fill}" text-anchor="{anchor}" {extra}>{esc(s)}</text>')
+
+
+def mono_w(s, size):
+    return len(s) * size * 0.602
+
+
+def fmt(n):
+    return f"{n:,}"
+
+
+def day(d):
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+# ---------------------------------------------------------------- cards
+
+def header():
+    b = [f'<rect x="32" y="44" width="88" height="88" rx="20" fill="{TILE}" stroke="{ACC}" stroke-width="2"/>',
+         f'<rect x="46" y="58" width="60" height="6" rx="3" fill="{ACC}"/>',
+         t(76, 112, "UK", 34, TEXT, SANS, 800, "middle", 'textLength="52" lengthAdjust="spacingAndGlyphs"'),
+         t(148, 92, "Hi, I'm", 40, TEXT, SANS, 800, extra='textLength="128" lengthAdjust="spacingAndGlyphs"'),
+         f'<rect x="288" y="54" width="130" height="50" rx="8" fill="{ACC}"/>',
+         t(353, 92, "Uzair", 40, ON_ACC, SANS, 800, "middle", 'textLength="106" lengthAdjust="spacingAndGlyphs"'),
+         t(148, 128, "Lead iOS developer at TripShepherd. 6+ years of scalable, high-performance apps.",
+           15, MUTED, SANS)]
+    x = 148
+    for i, tag in enumerate(["lead iOS developer", "swift · swiftui", "mvvm", "islamabad, pk"]):
+        w = mono_w(tag, 11) + 24
+        b.append(f'<rect x="{x}" y="146" width="{w:.0f}" height="24" rx="12" fill="{TILE}" '
+                 f'stroke="{ACC if i == 0 else LINE}"/>')
+        b.append(t(x + w / 2, 162, tag, 11, TEXT, anchor="middle"))
+        x += w + 10
+    b.append(f'<g transform="rotate(-4 730 62)"><rect x="668" y="46" width="124" height="32" rx="6" fill="{ACC}"/>'
+             + t(730, 67, "tripshepherd", 13, ON_ACC, weight=700, anchor="middle") + '</g>')
+    return svg(W, 200, "".join(b), "Hi, I'm Uzair. Lead iOS developer at TripShepherd.")
+
+
+def button(label, primary=False):
+    w, h = round(mono_w(label, 17) + 56), 48
+    fill, stroke, ink = (ACC, ACC, ON_ACC) if primary else (BG, LINE, TEXT)
+    body = (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+            + t(w / 2, 30, label, 17, ink, weight=700, anchor="middle"))
+    return svg(w, h, body, label, frame=False)
+
+
+def stats(total, months, days, today):
+    (by, bm), bv = max(months.items(), key=lambda kv: kv[1])
+    top = max(days, key=lambda d: d[1])
+    tiles = [(fmt(total), "contributions in", "the last year"),
+             (fmt(bv), "my most productive month,", f"{MONTHS[bm - 1]} {by}"),
+             (fmt(top[1]), "my record for a single day,", day(top[0]))]
+    b = [t(32, 46, "On GitHub", 20, TEXT, SANS, 800),
+         t(W - 32, 44, f"as of {day(today)}", 11, DIM, anchor="end")]
+    for i, (num, l1, l2) in enumerate(tiles):
+        x, hot = 32 + i * 263, i == 0
+        ink, sub = (ON_ACC, ON_ACC) if hot else (TEXT, MUTED)
+        b.append(f'<rect x="{x}" y="64" width="250" height="104" rx="10" fill="{ACC if hot else TILE}" '
+                 f'stroke="{ACC if hot else LINE}"/>')
+        b.append(t(x + 16, 108, num, 38, ink, SANS, 800))
+        b.append(t(x + 16, 132, l1, 11, sub))
+        b.append(t(x + 16, 148, l2, 11, sub))
+    return svg(W, 196, "".join(b), f"{fmt(total)} contributions in the last year")
+
+
+def heatmap(weeks):
+    weeks = weeks[-27:]
+    cells = [d for w in weeks for d in w]
+    total = sum(c for _, c in cells)
+    vals = sorted(c for _, c in cells if c)
+    cuts = [vals[int(len(vals) * q)] for q in (0.25, 0.5, 0.75)] if vals else [1, 2, 3]
+    shades = [(0.22, ACC), (0.45, ACC), (0.72, ON_ACC), (1, ON_ACC)]
+    num = fmt(total)
+    b = [t(32, 46, num, 22, ACC, SANS, 800),
+         t(40 + len(num) * 13.5, 46, "contributions in the last 6 months", 15, TEXT, SANS, 600)]
+    x0, y0, step, size = 30, 86, 29, 26
+    seen = None
+    for i, w in enumerate(weeks):
+        m = w[0][0].month
+        if m != seen:
+            if seen is not None or w[0][0].day <= 7:
+                b.append(t(x0 + i * step, 76, MONTHS[m - 1], 10, DIM))
+            seen = m
+        for d, c in w:
+            x, y = x0 + i * step, y0 + d.isoweekday() % 7 * step
+            if not c:
+                b.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="5" fill="{TILE}"/>')
+                continue
+            op, ink = shades[sum(c > k for k in cuts)]
+            b.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="5" fill="{ACC}" fill-opacity="{op}"/>')
+            b.append(t(x + size / 2, y + 17, str(c), 9, ink, weight=700, anchor="middle"))
+    yb = y0 + 7 * step + 18
+    b.append(t(32, yb, "contributions per day", 10, DIM))
+    b.append(t(W - 118, yb, "less", 10, DIM, anchor="end"))
+    for i, (op, _) in enumerate(shades):
+        b.append(f'<rect x="{W - 110 + i * 15}" y="{yb - 10}" width="11" height="11" rx="3" fill="{ACC}" fill-opacity="{op}"/>')
+    b.append(t(W - 46, yb, "more", 10, DIM))
+    return svg(W, yb + 22, "".join(b), f"{num} contributions in the last 6 months")
+
+
+def monthly(months, today):
+    year = {m: months.get((today.year, m), 0) for m in range(1, today.month + 1)}
+    past = {m: v for m, v in year.items() if m < today.month} or year
+    peak = max(past, key=past.get)
+    low = min((v for m, v in past.items() if m <= peak and v), default=0)
+    head = f"From {fmt(low)} to "
+    b = [f'<text x="32" y="48" font-family="{SANS}" font-size="20" font-weight="800" fill="{TEXT}">'
+         f'{esc(head)}<tspan fill="{ACC}">{fmt(past[peak])}</tspan> a month</text>']
+    base, top_h, slot = 214, 120, (W - 64) / 12
+    b.append(f'<rect x="32" y="{base}" width="{W - 64}" height="1" fill="{LINE}"/>')
+    mx = max(year.values()) or 1
+    for m in range(1, 13):
+        cx = 32 + slot * (m - 0.5)
+        b.append(t(cx, base + 20, MONTHS[m - 1], 10, DIM, anchor="middle"))
+        if m not in year:
+            continue
+        v = year[m]
+        h = max(2, round(top_h * v / mx))
+        b.append(f'<rect x="{cx - 22:.1f}" y="{base - h}" width="44" height="{h}" rx="4" '
+                 f'fill="{ACC if m == peak else "#2c2c33"}"/>')
+        b.append(t(cx, base - h - 7, fmt(v), 10, ACC if m == peak else TEXT, weight=700, anchor="middle"))
+        if m == today.month:
+            b.append(t(cx, base + 33, "so far", 9, DIM, anchor="middle"))
+    return svg(W, 262, "".join(b), f"Contributions per month in {today.year}, peaking at {fmt(past[peak])}")
+
+
+def terminal():
+    lines = [("$", "whoami"),
+             ("", "uzair · lead iOS developer · 6+ years"),
+             ("", "I build scalable, high-performance apps with Swift, SwiftUI and MVVM."),
+             None,
+             ("$", "ls stack/"),
+             ("", "Swift · SwiftUI · UIKit · Combine · MapKit · CoreLocation · AVFoundation"),
+             ("", "Xcode · REST APIs · Firebase · Git · Bitrise · Fastlane · CocoaPods · SPM"),
+             None,
+             ("$", "cat exploring.txt"),
+             ("→", "SwiftData"),
+             ("→", "CoreML"),
+             ("→", "Vision framework"),
+             None,
+             ("$", "")]
+    h = 74 + len(lines) * 22 + 20
+    b = [f'<rect x="16" y="16" width="{W - 32}" height="{h - 32}" rx="10" fill="{TILE}" stroke="{LINE}"/>',
+         f'<rect x="16" y="50" width="{W - 32}" height="1" fill="{LINE}"/>',
+         f'<circle cx="36" cy="33" r="4.5" fill="#ff5f57"/><circle cx="52" cy="33" r="4.5" fill="#3a3a41"/>'
+         f'<circle cx="68" cy="33" r="4.5" fill="{ACC}"/>',
+         t(W / 2, 37, "uzair@tripshepherd: ~", 11, DIM, anchor="middle")]
+    y = 82
+    for ln in lines:
+        if ln:
+            mark, text = ln
+            if mark == "$":
+                b.append(t(40, y, "$", 13, ACC, weight=700))
+                b.append(t(58, y, text, 13, TEXT, weight=700))
+            elif mark:
+                b.append(t(40, y, mark, 13, DIM))
+                b.append(t(58, y, text, 13, MUTED))
+            else:
+                b.append(t(40, y, text, 13, MUTED))
+        y += 22
+    return svg(W, h, "".join(b), "Terminal: who I am, my stack and what I am exploring")
+
+
+def now():
+    steps = [("Track", "real-time location"), ("Map", "clustering, MapKit"), ("Modules", "swift packages"),
+             ("Reels", "AVFoundation"), ("Upload", "background, cached"), ("Ship", "fastlane, bitrise")]
+    b = [t(32, 46, "NOW AT TRIPSHEPHERD", 11, ACC, weight=700, extra='letter-spacing="1"'),
+         t(32, 86, "Lead iOS developer", 30, TEXT, SANS, 800),
+         t(32, 118, "I lead development of the TripShepherd iOS app: live location, clustered maps,", 14, MUTED, SANS),
+         t(32, 138, "custom video reels and a modular codebase that ships through CI/CD to TestFlight.", 14, MUTED, SANS),
+         t(32, 176, "what I build there", 11, DIM)]
+    for i, (name, sub) in enumerate(steps):
+        x, last = 32 + i * 131, i == len(steps) - 1
+        b.append(f'<rect x="{x}" y="190" width="121" height="52" rx="8" fill="{TILE}" '
+                 f'stroke="{ACC if last else LINE}" stroke-width="{1.5 if last else 1}"/>')
+        b.append(t(x + 10, 211, f"0{i + 1}", 9, DIM))
+        b.append(t(x + 28, 211, name, 12, TEXT, weight=700))
+        b.append(t(x + 10, 230, sub, 9, MUTED))
+    return svg(W, 270, "".join(b), "Now at TripShepherd: lead iOS developer")
+
+
+def main():
+    cal = fetch()
+    weeks = [[(dt.date.fromisoformat(d["date"]), d["contributionCount"]) for d in w["contributionDays"]]
+             for w in cal["weeks"]]
+    days = [d for w in weeks for d in w]
+    months = {}
+    for d, c in days:
+        months[(d.year, d.month)] = months.get((d.year, d.month), 0) + c
+    today = days[-1][0]
+    OUT.mkdir(exist_ok=True)
+    files = {"header": header(), "stats": stats(cal["totalContributions"], months, days, today),
+             "heatmap": heatmap(weeks), "monthly": monthly(months, today),
+             "terminal": terminal(), "now": now(),
+             "btn-portfolio": button("Portfolio", True), "btn-linkedin": button("LinkedIn"),
+             "btn-email": button("Email")}
+    for name, body in files.items():
+        (OUT / f"{name}.svg").write_text(body, encoding="utf-8")
+    print(f"wrote {len(files)} cards to {OUT}")
+
+
+if __name__ == "__main__":
+    main()
