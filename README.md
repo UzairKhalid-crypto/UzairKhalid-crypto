@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Uzair Khalid. Lead iOS developer at TripShepherd with 6+ years of building scalable, high-performance iOS apps.">
+<img src="assets/header.svg" width="100%" alt="Uzair Khalid. Lead iOS developer at TripShepherd with 6+ years of shipping iOS apps in Swift and SwiftUI.">
 
 <a href="https://uzairkhalid-crypto.github.io/Portfolio/"><img src="assets/link-portfolio.svg" width="32.3%" alt="Portfolio"></a>
 <a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/link-linkedin.svg" width="32.3%" alt="LinkedIn"></a>
@@ -12,7 +12,14 @@
 
 <img src="assets/monthly.svg" width="100%" alt="Bar chart of my contributions per month this year.">
 
-<img src="assets/terminal.svg" width="100%" alt="I build scalable, high-performance apps with Swift, SwiftUI and MVVM. Stack: Swift, SwiftUI, UIKit, Combine, MapKit, CoreLocation, AVFoundation, Xcode, REST APIs, Firebase, Git, Bitrise, Fastlane, CocoaPods, SPM. Exploring SwiftData, CoreML and the Vision framework.">
+<img src="assets/skills.svg" width="100%" alt="My skills across iOS, architecture, libraries, cross-platform, web and shipping.">
+
+<a href="https://github.com/UzairKhalid-crypto/PhotoPickerSwiftUI"><img src="assets/project-photopickerswiftui.svg" width="49.3%" alt="PhotoPickerSwiftUI"></a>
+<a href="https://github.com/UzairKhalid-crypto/ToDo-List-App"><img src="assets/project-todo-list-app.svg" width="49.3%" alt="ToDo-List-App"></a>
+<a href="https://github.com/UzairKhalid-crypto/TabBar-with-KeyFrame-Animation"><img src="assets/project-tabbar-with-keyframe-animation.svg" width="49.3%" alt="TabBar-with-KeyFrame-Animation"></a>
+<a href="https://github.com/UzairKhalid-crypto/MTrack"><img src="assets/project-mtrack.svg" width="49.3%" alt="MTrack"></a>
+<a href="https://github.com/UzairKhalid-crypto/UberClone-Map-"><img src="assets/project-uberclone-map.svg" width="49.3%" alt="UberClone-Map-"></a>
+<a href="https://github.com/UzairKhalid-crypto/QuranLink-Website"><img src="assets/project-quranlink-website.svg" width="49.3%" alt="QuranLink-Website"></a>
 
 <img src="assets/now.svg" width="100%" alt="Now at TripShepherd as lead iOS developer: real-time location tracking, map clustering, modular Swift packages, video reels, background uploads and CI/CD.">
 

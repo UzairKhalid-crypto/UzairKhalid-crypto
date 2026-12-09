@@ -89,10 +89,10 @@ def header():
          t(160, 64, "LEAD iOS DEVELOPER  ·  TRIPSHEPHERD", 11, ACC, weight=700,
            extra='letter-spacing="1.2" xml:space="preserve"'),
          t(159, 106, "Uzair Khalid", 38, TEXT, SANS, 800, extra='letter-spacing="-0.5"'),
-         t(160, 134, "6+ years building scalable, high-performance iOS apps with Swift and SwiftUI.",
+         t(160, 134, "6+ years shipping iOS apps in Swift and SwiftUI. React Native and Next.js on the side.",
            15, MUTED, SANS)]
     x = 160
-    for tag in ["Swift", "SwiftUI", "UIKit", "MVVM", "Islamabad, Pakistan"]:
+    for tag in ["Swift", "SwiftUI", "UIKit", "React Native", "TypeScript", "Islamabad, Pakistan"]:
         w = mono_w(tag, 11) + 24
         b.append(f'<rect x="{x}" y="150" width="{w:.0f}" height="24" rx="6" fill="{TILE}" stroke="{LINE}"/>')
         b.append(t(x + w / 2, 166, tag, 11, MUTED, anchor="middle"))
@@ -200,41 +200,67 @@ def monthly(months, today):
     return svg(W, 262, "".join(b), f"Contributions per month in {today.year}, peaking at {fmt(past[peak])}")
 
 
-def terminal():
-    lines = [("$", "whoami"),
-             ("", "uzair · lead iOS developer · 6+ years"),
-             ("", "I build scalable, high-performance apps with Swift, SwiftUI and MVVM."),
-             None,
-             ("$", "ls stack/"),
-             ("", "Swift · SwiftUI · UIKit · Combine · MapKit · CoreLocation · AVFoundation"),
-             ("", "Xcode · REST APIs · Firebase · Git · Bitrise · Fastlane · CocoaPods · SPM"),
-             None,
-             ("$", "cat exploring.txt"),
-             ("→", "SwiftData"),
-             ("→", "CoreML"),
-             ("→", "Vision framework"),
-             None,
-             ("$", "")]
-    h = 74 + len(lines) * 22 + 20
-    b = [f'<rect x="16" y="16" width="{W - 32}" height="{h - 32}" rx="10" fill="{TILE}" stroke="{LINE}"/>',
-         f'<rect x="16" y="50" width="{W - 32}" height="1" fill="{LINE}"/>',
-         f'<circle cx="36" cy="33" r="4.5" fill="#ff5f57"/><circle cx="52" cy="33" r="4.5" fill="#3a3a41"/>'
-         f'<circle cx="68" cy="33" r="4.5" fill="{ACC}"/>',
-         t(W / 2, 37, "uzair@tripshepherd: ~", 11, DIM, anchor="middle")]
-    y = 82
-    for ln in lines:
-        if ln:
-            mark, text = ln
-            if mark == "$":
-                b.append(t(40, y, "$", 13, ACC, weight=700))
-                b.append(t(58, y, text, 13, TEXT, weight=700))
-            elif mark:
-                b.append(t(40, y, mark, 13, DIM))
-                b.append(t(58, y, text, 13, MUTED))
-            else:
-                b.append(t(40, y, text, 13, MUTED))
-        y += 22
-    return svg(W, h, "".join(b), "Terminal: who I am, my stack and what I am exploring")
+SKILLS = [
+    ("iOS", ["Swift", "SwiftUI", "UIKit", "Combine", "SwiftData", "MapKit", "CoreLocation",
+             "AVFoundation", "PhotosUI", "WebKit", "UserNotifications"]),
+    ("Architecture", ["MVVM", "Swift Package Manager", "URLSession + Codable", "REST APIs",
+                      "UIKit interop", "XCTest"]),
+    ("Libraries", ["Firebase", "Kingfisher", "Lottie", "Google Mobile Ads", "Mantis", "CocoaPods"]),
+    ("Cross-platform", ["React Native", "Expo", "TypeScript", "Zustand", "TanStack Query", "SQLite",
+                        "Reanimated", "on-device LLMs"]),
+    ("Web", ["Next.js", "React", "Tailwind CSS", "MDX", "Jest"]),
+    ("Shipping", ["Fastlane", "Bitrise", "TestFlight", "Git"]),
+]
+
+
+def skills():
+    b = [t(32, 46, "Skills", 20, TEXT, SANS, 800),
+         t(W - 32, 44, "what I build with", 11, DIM, anchor="end")]
+    x0, y, right = 168, 70, W - 32
+    for group, items in SKILLS:
+        b.append(t(32, y + 17, group.upper(), 10.5, ACC, weight=700, extra='letter-spacing="1"'))
+        x = x0
+        for item in items:
+            w = mono_w(item, 11.5) + 22
+            if x + w > right:
+                x, y = x0, y + 34
+            b.append(f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="26" rx="6" fill="{TILE}" stroke="{LINE}"/>')
+            b.append(t(x + w / 2, y + 17.5, item, 11.5, TEXT, anchor="middle"))
+            x += w + 8
+        y += 46
+        b.append(f'<rect x="32" y="{y - 10}" width="{W - 64}" height="1" fill="{LINE}" opacity=".6"/>')
+    b.pop()
+    return svg(W, y + 8, "".join(b),
+               "Skills: " + "; ".join(f"{g}: {', '.join(i)}" for g, i in SKILLS))
+
+
+PROJECTS = [
+    ("PhotoPickerSwiftUI", "Photo library, camera and cropping", "behind a single SwiftUI modifier.",
+     "Swift Package · PhotosUI"),
+    ("ToDo-List-App", "A to-do app built on SwiftData,", "written right after WWDC 2023.",
+     "SwiftUI · SwiftData"),
+    ("TabBar-with-KeyFrame-Animation", "A custom SwiftUI tab bar", "animated with keyframes.",
+     "SwiftUI · Animation"),
+    ("MTrack", "A movie browser with lists,", "detail pages and search.",
+     "SwiftUI · Combine · REST"),
+    ("UberClone-Map-", "The map and search screens", "of a ride-hailing app.",
+     "SwiftUI · MapKit · CoreLocation"),
+    ("QuranLink-Website", "The site for QuranLink: live", "one-to-one Quran classes.",
+     "Next.js · TypeScript · Tailwind"),
+]
+
+
+def project_tile(name, line1, line2, stack):
+    w, h = 414, 118
+    body = (f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>'
+            f'<path d="M20 20h6.5l2 2.5H36v9.5H20z" fill="none" stroke="{ACC}" stroke-width="1.6" stroke-linejoin="round"/>'
+            + t(46, 32, name, 15, TEXT, SANS, 700)
+            + t(20, 58, line1, 12.5, MUTED, SANS)
+            + t(20, 76, line2, 12.5, MUTED, SANS)
+            + t(20, 101, stack, 10.5, ACC)
+            + f'<path d="M{w - 30} 32l9-9m-6.5 0h6.5v6.5" fill="none" stroke="{DIM}" stroke-width="1.6" '
+              f'stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg(w, h, body, f"{name}: {line1} {line2}", frame=False)
 
 
 def now():
@@ -267,10 +293,12 @@ def main():
     OUT.mkdir(exist_ok=True)
     files = {"header": header(), "stats": stats(cal["totalContributions"], months, days, today),
              "heatmap": heatmap(weeks), "monthly": monthly(months, today),
-             "terminal": terminal(), "now": now(),
+             "skills": skills(), "now": now(),
              "link-portfolio": link_tile("globe", "Portfolio", "uzairkhalid-crypto.github.io"),
              "link-linkedin": link_tile("linkedin", "LinkedIn", "in/uzair-khalid"),
              "link-email": link_tile("mail", "Email", "uzairkhalid802@gmail.com")}
+    for proj in PROJECTS:
+        files["project-" + proj[0].lower().strip("-")] = project_tile(*proj)
     for name, body in files.items():
         (OUT / f"{name}.svg").write_text(body, encoding="utf-8")
     print(f"wrote {len(files)} cards to {OUT}")
