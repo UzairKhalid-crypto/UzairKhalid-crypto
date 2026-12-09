@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Hi, I'm Uzair. Lead iOS developer at TripShepherd with 6+ years of building scalable, high-performance apps.">
+<img src="assets/header.svg" width="100%" alt="Uzair Khalid. Lead iOS developer at TripShepherd with 6+ years of building scalable, high-performance iOS apps.">
 
 <br><br>
 
-<a href="https://uzairkhalid-crypto.github.io/Portfolio/"><img src="assets/btn-portfolio.svg" height="44" alt="Portfolio"></a>
-<a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
-<a href="mailto:uzairkhalid802@gmail.com"><img src="assets/btn-email.svg" height="44" alt="Email"></a>
+<a href="https://uzairkhalid-crypto.github.io/Portfolio/"><img src="assets/btn-portfolio.svg" height="38" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/btn-linkedin.svg" height="38" alt="LinkedIn"></a>
+<a href="mailto:uzairkhalid802@gmail.com"><img src="assets/btn-email.svg" height="38" alt="Email"></a>
 
 <br><br>
 

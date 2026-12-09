@@ -3,10 +3,12 @@
 
 Usage: python3 scripts/build.py        (needs the `gh` CLI, logged in)
 """
+import base64
 import datetime as dt
 import json
 import pathlib
 import subprocess
+import urllib.request
 from xml.sax.saxutils import escape as esc
 
 LOGIN = "UzairKhalid-crypto"
@@ -63,32 +65,46 @@ def day(d):
 
 # ---------------------------------------------------------------- cards
 
+def avatar():
+    """The GitHub profile photo as a data URI, or None when it can't be fetched."""
+    try:
+        with urllib.request.urlopen(f"https://github.com/{LOGIN}.png?size=192", timeout=20) as r:
+            kind = r.headers.get_content_type()
+            return f"data:{kind};base64,{base64.b64encode(r.read()).decode()}"
+    except OSError:
+        return None
+
+
 def header():
-    b = [f'<rect x="32" y="44" width="88" height="88" rx="20" fill="{TILE}" stroke="{ACC}" stroke-width="2"/>',
-         f'<rect x="46" y="58" width="60" height="6" rx="3" fill="{ACC}"/>',
-         t(76, 112, "UK", 34, TEXT, SANS, 800, "middle", 'textLength="52" lengthAdjust="spacingAndGlyphs"'),
-         t(148, 92, "Hi, I'm", 40, TEXT, SANS, 800, extra='textLength="128" lengthAdjust="spacingAndGlyphs"'),
-         f'<rect x="288" y="54" width="130" height="50" rx="8" fill="{ACC}"/>',
-         t(353, 92, "Uzair", 40, ON_ACC, SANS, 800, "middle", 'textLength="106" lengthAdjust="spacingAndGlyphs"'),
-         t(148, 128, "Lead iOS developer at TripShepherd. 6+ years of scalable, high-performance apps.",
+    photo = avatar()
+    if photo:
+        face = (f'<clipPath id="face"><circle cx="82" cy="100" r="46"/></clipPath>'
+                f'<image href="{photo}" x="36" y="54" width="92" height="92" clip-path="url(#face)" '
+                f'preserveAspectRatio="xMidYMid slice"/>')
+    else:
+        face = (f'<circle cx="82" cy="100" r="46" fill="{TILE}"/>'
+                + t(82, 112, "UK", 32, TEXT, SANS, 800, "middle"))
+    b = [face,
+         f'<circle cx="82" cy="100" r="49.5" fill="none" stroke="{ACC}" stroke-width="2"/>',
+         t(160, 64, "LEAD iOS DEVELOPER  ·  TRIPSHEPHERD", 11, ACC, weight=700,
+           extra='letter-spacing="1.2" xml:space="preserve"'),
+         t(159, 106, "Uzair Khalid", 38, TEXT, SANS, 800, extra='letter-spacing="-0.5"'),
+         t(160, 134, "6+ years building scalable, high-performance iOS apps with Swift and SwiftUI.",
            15, MUTED, SANS)]
-    x = 148
-    for i, tag in enumerate(["lead iOS developer", "swift · swiftui", "mvvm", "islamabad, pk"]):
+    x = 160
+    for tag in ["Swift", "SwiftUI", "UIKit", "MVVM", "Islamabad, Pakistan"]:
         w = mono_w(tag, 11) + 24
-        b.append(f'<rect x="{x}" y="146" width="{w:.0f}" height="24" rx="12" fill="{TILE}" '
-                 f'stroke="{ACC if i == 0 else LINE}"/>')
-        b.append(t(x + w / 2, 162, tag, 11, TEXT, anchor="middle"))
-        x += w + 10
-    b.append(f'<g transform="rotate(-4 730 62)"><rect x="668" y="46" width="124" height="32" rx="6" fill="{ACC}"/>'
-             + t(730, 67, "tripshepherd", 13, ON_ACC, weight=700, anchor="middle") + '</g>')
-    return svg(W, 200, "".join(b), "Hi, I'm Uzair. Lead iOS developer at TripShepherd.")
+        b.append(f'<rect x="{x}" y="150" width="{w:.0f}" height="24" rx="6" fill="{TILE}" stroke="{LINE}"/>')
+        b.append(t(x + w / 2, 166, tag, 11, MUTED, anchor="middle"))
+        x += w + 8
+    return svg(W, 204, "".join(b), "Uzair Khalid. Lead iOS developer at TripShepherd.")
 
 
 def button(label, primary=False):
-    w, h = round(mono_w(label, 17) + 56), 48
+    w, h = round(mono_w(label, 14) + 48), 40
     fill, stroke, ink = (ACC, ACC, ON_ACC) if primary else (BG, LINE, TEXT)
-    body = (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
-            + t(w / 2, 30, label, 17, ink, weight=700, anchor="middle"))
+    body = (f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="8" fill="{fill}" stroke="{stroke}"/>'
+            + t(w / 2, 25, label, 14, ink, weight=600, anchor="middle"))
     return svg(w, h, body, label, frame=False)
 
 
