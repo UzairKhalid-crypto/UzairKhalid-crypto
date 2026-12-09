@@ -99,7 +99,7 @@ def stats(total, months, days, today):
              (fmt(bv), "my most productive month,", f"{MONTHS[bm - 1]} {by}"),
              (fmt(top[1]), "my record for a single day,", day(top[0]))]
     b = [t(32, 46, "On GitHub", 20, TEXT, SANS, 800),
-         t(W - 32, 44, f"as of {day(today)}", 11, DIM, anchor="end")]
+         t(W - 32, 44, f"redrawn every night · {day(today)}", 11, DIM, anchor="end")]
     for i, (num, l1, l2) in enumerate(tiles):
         x, hot = 32 + i * 263, i == 0
         ink, sub = (ON_ACC, ON_ACC) if hot else (TEXT, MUTED)
