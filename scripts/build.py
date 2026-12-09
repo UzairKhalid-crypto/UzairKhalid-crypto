@@ -241,6 +241,8 @@ def monthly(months, today):
 
 SKILLS = [
     ("Design", ["UI design", "Design systems", "Motion + animation", "Prototyping in SwiftUI"]),
+    ("AI", ["Claude", "Claude Code", "Codex", "Claude API", "OpenAI API", "Gemini API",
+            "On-device LLMs", "AI-assisted development"]),
     ("iOS", ["Swift", "SwiftUI", "UIKit", "Combine", "Swift Concurrency", "SwiftData", "MapKit",
              "CoreLocation", "AVFoundation", "AVKit", "PhotosUI", "WebKit", "CallKit", "Keychain",
              "UserNotifications"]),
@@ -251,11 +253,11 @@ SKILLS = [
     ("Kotlin Multiplatform", ["Kotlin", "Compose Multiplatform", "Ktor", "Koin", "SQLDelight",
                               "Coroutines", "Media3", "CameraX", "Twilio Voice"]),
     ("React Native", ["React Native", "Expo", "Expo Router", "TypeScript", "Zustand", "TanStack Query",
-                      "React Hook Form", "Zod", "Reanimated", "SQLite", "On-device LLMs"]),
+                      "React Hook Form", "Zod", "Reanimated", "SQLite"]),
     ("Web", ["Next.js", "React", "Tailwind CSS", "Mapbox", "Recharts", "Socket.IO", "Stripe Connect",
              "Clerk", "Drizzle"]),
     ("Backend", ["Node.js", "NestJS", "PostgreSQL", "Prisma", "Redis", "BullMQ", "AWS S3 + SES",
-                 "Twilio", "LLM APIs", "OpenTelemetry", "Docker"]),
+                 "Twilio", "OpenTelemetry", "Docker"]),
     ("Testing + shipping", ["Jest", "Vitest", "Playwright", "GitHub Actions", "Fastlane", "Bitrise",
                             "TestFlight", "Sentry"]),
 ]
