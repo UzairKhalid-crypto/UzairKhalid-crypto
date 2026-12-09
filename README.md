@@ -1,20 +1,21 @@
-# Uzair Khalid
+<div align="center">
 
-I'm an iOS developer in Islamabad. I've been building apps for six years, mostly in Swift and SwiftUI, and I currently lead iOS at [TripShepherd](https://www.tripshepherd.com).
+<img src="assets/header.svg" width="100%" alt="Uzair Khalid. Lead iOS developer at TripShepherd with 6+ years of building scalable, high-performance iOS apps.">
 
-Most of my work there is the hard-to-get-right parts of a travel app: real-time location tracking, clustered maps on MapKit, a video reels feed built on AVFoundation, and uploads that keep going in the background. The codebase is split into Swift packages and ships through Fastlane and Bitrise.
+<a href="https://uzairkhalid-crypto.github.io/Portfolio/"><img src="assets/link-portfolio.svg" width="32.3%" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/link-linkedin.svg" width="32.3%" alt="LinkedIn"></a>
+<a href="mailto:uzairkhalid802@gmail.com"><img src="assets/link-email.svg" width="32.3%" alt="Email"></a>
 
-Outside of work I'm spending time with SwiftData, Core ML and Vision.
+<img src="assets/stats.svg" width="100%" alt="My GitHub contributions in the last year, my most productive month and my record day.">
 
-## Some things I've put on GitHub
+<img src="assets/heatmap.svg" width="100%" alt="Heatmap of my contributions per day over the last 6 months.">
 
-- [PhotoPickerSwiftUI](https://github.com/UzairKhalid-crypto/PhotoPickerSwiftUI): a Swift package that puts camera capture and image cropping behind a single SwiftUI modifier.
-- [TabBar-with-KeyFrame-Animation](https://github.com/UzairKhalid-crypto/TabBar-with-KeyFrame-Animation): a custom SwiftUI tab bar animated with keyframes.
-- [ToDo-List-App](https://github.com/UzairKhalid-crypto/ToDo-List-App): a to-do app I wrote to try SwiftData right after WWDC 2023.
-- [MTrack](https://github.com/UzairKhalid-crypto/MTrack): a movie browser in SwiftUI with lists, detail pages and search.
-- [UberClone-Map-](https://github.com/UzairKhalid-crypto/UberClone-Map-): the map and search screens of a ride-hailing app, in SwiftUI.
-- [QuranLink-Website](https://github.com/UzairKhalid-crypto/QuranLink-Website): the Next.js site for QuranLink, which offers live one-to-one Quran classes.
+<img src="assets/monthly.svg" width="100%" alt="Bar chart of my contributions per month this year.">
 
-## Contact
+<img src="assets/terminal.svg" width="100%" alt="I build scalable, high-performance apps with Swift, SwiftUI and MVVM. Stack: Swift, SwiftUI, UIKit, Combine, MapKit, CoreLocation, AVFoundation, Xcode, REST APIs, Firebase, Git, Bitrise, Fastlane, CocoaPods, SPM. Exploring SwiftData, CoreML and the Vision framework.">
 
-[Portfolio](https://uzairkhalid-crypto.github.io/Portfolio/) · [LinkedIn](https://www.linkedin.com/in/uzair-khalid-937727173) · [uzairkhalid802@gmail.com](mailto:uzairkhalid802@gmail.com)
+<img src="assets/now.svg" width="100%" alt="Now at TripShepherd as lead iOS developer: real-time location tracking, map clustering, modular Swift packages, video reels, background uploads and CI/CD.">
+
+Thanks for visiting. Check out my projects or <a href="mailto:uzairkhalid802@gmail.com">get in touch</a> to collaborate.
+
+</div>
