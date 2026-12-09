@@ -18,8 +18,8 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "assets"
 
 W = 840
 BG, TILE, LINE = "#0c0c0e", "#141417", "#26262b"
-TEXT, MUTED, DIM = "#f4f4f5", "#a1a1aa", "#63636b"
-ACC, ON_ACC = "#ff6b2c", "#140a04"
+TEXT, MUTED, DIM = "#ffffff", "#b4b4bb", "#6b6b73"
+ACC, ON_ACC = "#ffd60a", "#141100"
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -91,13 +91,14 @@ def header():
          t(159, 72, "Uzair Khalid", 34, TEXT, SANS, 800, extra='letter-spacing="-0.5"'),
          f'<text x="160" y="99" font-family="{SANS}" font-size="15" fill="{MUTED}">'
          f'<tspan fill="{TEXT}" font-weight="600">Lead iOS Developer</tspan> at '
-         f'<tspan fill="{ACC}" font-weight="600">TripShepherd</tspan></text>',
-         t(160, 124, "6+ years shipping iOS apps, plus the cross-platform apps and backend around them.",
+         f'<tspan fill="{ACC}" font-weight="600">TripShepherd</tspan>'
+         f'<tspan fill="{DIM}">  ·  </tspan><tspan fill="{TEXT}" font-weight="600">UI Designer</tspan></text>',
+         t(160, 124, "6+ years designing and shipping iOS apps, plus the cross-platform apps and backend around them.",
            14, MUTED, SANS),
          f'<rect x="160" y="138" width="{W - 192}" height="1" fill="{LINE}"/>',
-         t(160, 160, "Swift  /  SwiftUI  /  Kotlin Multiplatform  /  React Native  /  Node.js", 11.5, DIM,
+         t(160, 160, "Swift  /  SwiftUI  /  UI Design  /  Kotlin Multiplatform  /  React Native  /  Node.js", 11.5, DIM,
            extra='xml:space="preserve"')]
-    return svg(W, 184, "".join(b), "Uzair Khalid. Lead iOS Developer at TripShepherd.")
+    return svg(W, 184, "".join(b), "Uzair Khalid. Lead iOS Developer at TripShepherd and UI Designer.")
 
 
 ICONS = {
@@ -239,6 +240,7 @@ def monthly(months, today):
 
 
 SKILLS = [
+    ("Design", ["UI design", "Design systems", "Motion + animation", "Prototyping in SwiftUI"]),
     ("iOS", ["Swift", "SwiftUI", "UIKit", "Combine", "Swift Concurrency", "SwiftData", "MapKit",
              "CoreLocation", "AVFoundation", "AVKit", "PhotosUI", "WebKit", "CallKit", "Keychain",
              "UserNotifications"]),
