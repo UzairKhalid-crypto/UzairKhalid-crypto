@@ -1,42 +1,35 @@
-# 👋 Hi, I'm Uzair Khalid
+<div align="center">
 
-🚀 **Lead iOS Developer** with 6+ years of experience building scalable, high-performance apps using **Swift**, **SwiftUI**, and **MVVM architecture**.
+<img src="assets/header.svg" width="100%" alt="Hi, I'm Uzair. Lead iOS developer at TripShepherd with 6+ years of building scalable, high-performance apps.">
 
-💼 Currently at **TripShepherd**, leading the development of advanced features like:
-- 📍 Real-time location tracking
-- 🗺️ Map clustering with CoreLocation and MapKit
-- 🧱 Modular architecture using Swift Packages
-- 🎞️ Custom video reels with AVFoundation and smooth playback
-- ☁️ Optimized video uploading with background support and caching
-- 🚀 CI/CD pipelines with Fastlane, Bitrise, and TestFlight
+<br><br>
 
-### 🛠️ Tech Stack
-`Swift` • `SwiftUI` • `UIKit` • `Combine` • `MapKit` • `CoreLocation`  
-`Xcode` • `REST APIs` • `Firebase` • `Git` • `Bitrise` • `CocoaPods` • `SPM`
+<a href="https://uzairkhalid-crypto.github.io/Portfolio/"><img src="assets/btn-portfolio.svg" height="44" alt="Portfolio"></a>
+<a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
+<a href="mailto:uzairkhalid802@gmail.com"><img src="assets/btn-email.svg" height="44" alt="Email"></a>
 
-### 🔭 Currently Exploring
-`SwiftData` • `CoreML` • `Vision Framework`
+<br><br>
 
-### 📫 Get in Touch
-- 📧 uzairkhalid802@gmail.com
-- 💼 [LinkedIn](https://www.linkedin.com/in/uzair-khalid-937727173)
-- 🌐 [Portfolio](https://uzairkhalid-crypto.github.io/Portfolio/)
+<img src="assets/stats.svg" width="100%" alt="My GitHub contributions in the last year, my most productive month and my record day.">
 
+<br><br>
 
-Thanks for visiting my GitHub! Feel free to check out my projects or connect for collaboration.
+<img src="assets/heatmap.svg" width="100%" alt="Heatmap of my contributions per day over the last 6 months.">
 
+<br><br>
 
-<!--
-**UzairKhalid-crypto/UzairKhalid-crypto** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<img src="assets/monthly.svg" width="100%" alt="Bar chart of my contributions per month this year.">
 
-Here are some ideas to get you started:
+<br><br>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<img src="assets/terminal.svg" width="100%" alt="I build scalable, high-performance apps with Swift, SwiftUI and MVVM. Stack: Swift, SwiftUI, UIKit, Combine, MapKit, CoreLocation, AVFoundation, Xcode, REST APIs, Firebase, Git, Bitrise, Fastlane, CocoaPods, SPM. Exploring SwiftData, CoreML and the Vision framework.">
+
+<br><br>
+
+<img src="assets/now.svg" width="100%" alt="Now at TripShepherd as lead iOS developer: real-time location tracking, map clustering, modular Swift packages, video reels, background uploads and CI/CD.">
+
+<br><br>
+
+Thanks for visiting. Check out my projects or <a href="mailto:uzairkhalid802@gmail.com">get in touch</a> to collaborate.
+
+</div>
