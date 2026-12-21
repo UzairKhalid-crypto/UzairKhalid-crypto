@@ -8,9 +8,9 @@
 
 <img src="assets/skills.ea1bb136.svg" width="100%" alt="My skills across design, AI, iOS, architecture, SDKs, Kotlin Multiplatform, React Native, web, backend, testing and shipping.">
 
-<img src="assets/stats.8b5f26fb.svg" width="100%" alt="My GitHub stats and the languages in my public repositories.">
+<img src="assets/stats.7b883b05.svg" width="100%" alt="My GitHub stats and the languages in my public repositories.">
 
-<img src="assets/streak.ee466a4b.svg" width="100%" alt="Heatmap of my contributions over the last year, with my current and longest streaks.">
+<img src="assets/streak.0fde635f.svg" width="100%" alt="Heatmap of my contributions over the last year, with my current and longest streaks.">
 
 <img src="assets/work.c7afe61f.svg" width="100%" alt="My commits in private repositories by area: iOS, backend, React Native, web and Kotlin Multiplatform.">
 
@@ -30,7 +30,7 @@
 <a href="https://www.instagram.com/devolper.scorpio"><img src="assets/link-instagram.809f4e83.svg" width="49.3%" alt="Instagram"></a>
 <a href="mailto:uzairkhalid802@gmail.com"><img src="assets/link-email.5736681c.svg" width="49.3%" alt="Email"></a>
 
-<img src="assets/push.1863d343.svg" width="100%" alt="git push origin main">
+<img src="assets/push.cd7fdf59.svg" width="100%" alt="git push origin main">
 
 Thanks for visiting. Check out my projects or <a href="mailto:uzairkhalid802@gmail.com">get in touch</a> to collaborate.
 
