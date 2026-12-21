@@ -6,9 +6,9 @@
 <a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/link-linkedin.bed50601.svg" width="32.3%" alt="LinkedIn"></a>
 <a href="mailto:uzairkhalid802@gmail.com"><img src="assets/link-email.8b649234.svg" width="32.3%" alt="Email"></a>
 
-<img src="assets/stats.2ac08301.svg" width="100%" alt="My GitHub contributions in the last year, my most productive month and my record day.">
+<img src="assets/stats.4fc1a3ea.svg" width="100%" alt="My GitHub contributions in the last year, my most productive month and my record day.">
 
-<img src="assets/heatmap.eed32226.svg" width="100%" alt="Heatmap of my contributions per day over the last 6 months.">
+<img src="assets/heatmap.f1d04f70.svg" width="100%" alt="Heatmap of my contributions per day over the last 6 months.">
 
 <img src="assets/monthly.7c4d9e39.svg" width="100%" alt="Bar chart of my contributions per month this year.">
 
