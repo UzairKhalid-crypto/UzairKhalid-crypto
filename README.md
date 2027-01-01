@@ -6,13 +6,13 @@
 <a href="https://www.linkedin.com/in/uzair-khalid-937727173"><img src="assets/link-linkedin.bed50601.svg" width="32.3%" alt="LinkedIn"></a>
 <a href="mailto:uzairkhalid802@gmail.com"><img src="assets/link-email.8b649234.svg" width="32.3%" alt="Email"></a>
 
-<img src="assets/stats.e31eaaaa.svg" width="100%" alt="My GitHub contributions in the last year, my most productive month and my record day.">
+<img src="assets/stats.6f86f1d1.svg" width="100%" alt="My GitHub contributions in the last year, my most productive month and my record day.">
 
-<img src="assets/heatmap.e246086b.svg" width="100%" alt="Heatmap of my contributions per day over the last 6 months.">
+<img src="assets/heatmap.bf42d692.svg" width="100%" alt="Heatmap of my contributions per day over the last 6 months.">
 
-<img src="assets/monthly.d87122cc.svg" width="100%" alt="Bar chart of my contributions per month this year.">
+<img src="assets/monthly.e58c65e5.svg" width="100%" alt="Bar chart of my contributions per month this year.">
 
-<img src="assets/weekdays.3cba8759.svg" width="100%" alt="My contributions by day of the week over the last year.">
+<img src="assets/weekdays.eac40c4c.svg" width="100%" alt="My contributions by day of the week over the last year.">
 
 <img src="assets/skills.b4eb1b32.svg" width="100%" alt="My skills across design, AI, iOS, architecture, SDKs, Kotlin Multiplatform, React Native, web, backend, testing and shipping.">
 
